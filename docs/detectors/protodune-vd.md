@@ -39,6 +39,13 @@ Each main config includes modular YAML files:
 Located in `modifier/` subdirectories:
 - **`data/mod_data_260118.yaml`**: Data-only mode (no truth labels)
 - **`lite/mod_lite_260118.yaml`**: Lite mode (reduced output)
+- **`beam/mod_beam_261214.yaml`**: Beam instrumentation, for beam runs whose LArCV files were
+  made with Supera's `SuperaBeamInstrumentation`. Writes two keys:
+  - `beam_trigger` (from `trigger_beam`): `type` is the Cherenkov code CKov0 + 2·CKov1 (0–3),
+    or -1 if there is no beam instrumentation or it is not matched to the trigger;
+    `time_s`/`time_ns` are the beam-instrumentation t0.
+  - `beam_particles` (from `particle_beam`): one particle if matched, with `p` the beam momentum
+    in MeV (0 if not measured) and `t` the time of flight in ns (-1 if not measured).
 
 ### Legacy Configs
 No archived legacy configurations are present in this directory.

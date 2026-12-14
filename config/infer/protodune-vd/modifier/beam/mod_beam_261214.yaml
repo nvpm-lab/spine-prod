@@ -1,0 +1,14 @@
+# Beam-instrumentation modification for ProtoDUNE-VD configs
+# Revision date: December 14, 2026
+
+__meta__:
+  kind: mod
+  name: "beam"
+  version: "261214"
+  date: "2026-12-14"
+  description: "Read and store beam instrumentation (Supera SuperaBeamInstrumentation)"
+  applies_to: [data]
+  compatible_with:
+    io: ">=260118"
+
+include: mod_beam_common.yaml

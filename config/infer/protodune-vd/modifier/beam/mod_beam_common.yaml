@@ -1,0 +1,22 @@
+# Beam-instrumentation modification for ProtoDUNE-VD configs, common settings
+# Apply to beam runs whose LArCV files were made with Supera's SuperaBeamInstrumentation:
+#   trigger_beam   type = Cherenkov code CKov0 + 2*CKov1 (0..3), -1 = no/unmatched BI;
+#                  time_s, time_ns = beam-instrumentation t0
+#   particle_beam  one particle if matched: p = beam momentum [MeV] (0 = not measured),
+#                  t = time of flight [ns] (-1 = not measured)
+
+__meta__:
+  kind: fragment
+
+override:
+  io.loader.dataset.schema.beam_trigger:
+    provider: trigger
+    trigger_event: trigger_beam
+  io.loader.dataset.schema.beam_particles:
+    provider: particle
+    particle_event: particle_beam
+    pixel_coordinates: false
+    post_process: false
+  io.writer.keys+:
+    - beam_trigger
+    - beam_particles
